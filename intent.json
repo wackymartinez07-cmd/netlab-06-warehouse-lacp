@@ -1,0 +1,9 @@
+{
+  "site_cidr": "10.6.0.0/16",
+  "lan_ids": [
+    10
+  ],
+  "wan_count": 0,
+  "channel_group": 1,
+  "lacp_mode": "active"
+}
