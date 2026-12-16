@@ -94,6 +94,12 @@ pt_verify_connectivity {"from_device":"PC1","to_ip":"10.6.10.10"}
 pt_web_browser {"device":"PC1","url":"http://10.6.10.10","timeout":4}
 ```
 
+### Rebuild the editable diagram
+
+The saved project already includes the dispatch story and a normal, degraded and restored membership diagram. On a **fresh deployment only**, load [presentation.json](presentation.json). Pass its `description` to `pt_project_metadata`, then pass each object in `notes` directly to `pt_add_note` in order. Keep the HTML intact. Use the live summary to verify actual membership; revise the labels if you change the ports.
+
+Layout inspiration: [parallel switch uplinks in a Packet Tracer campus](https://github.com/Jayasree232006/University-Campus-Network/blob/HEAD/network-topology.png).
+
 ### Persistence and scope
 
 After all normal checks pass, call `pt_cli` with `commands=["enable","write memory"]` on R1, SW1, SW2. Require IOS confirmation. Save with `pt_save_project(filename="lab.pkt", directory=<new absolute directory>, overwrite=false)`, check its nonzero size, then `pt_open_project(path=<absolute saved file>)`. Advance time, repeat the inventory and normal probes without setup, and capture `pt_screenshot(filename="netlab-06-warehouse-lacp")`. Verify project identity before restoring the clean baseline.

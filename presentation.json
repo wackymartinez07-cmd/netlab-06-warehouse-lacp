@@ -1,0 +1,50 @@
+{
+  "description": "06   /   Warehouse | Keep the line moving\n\nThe packing station has to print dispatch information even if a cable between the switches fails.\n\nA packing station needs its dispatch page even if an uplink fails. SW1 and SW2 run active LACP on both gigabit links, joining them into one logical layer-2 channel.\n\nTest: Read the summary on both switches. SU means a layer-2 channel in use; P identifies a bundled member and D a down member. Require a fresh PC1 ping and the dispatch marker as well as the channel state.\n\nExpected: Both switches reported Po1(SU) with both ports bundled. With SW1 G0/1 down, each still showed G0/2(P) and PC1 fetched netlab-06-SRV1. Both members returned to P after restoration and reopening.",
+  "notes": [
+    {
+      "x": 42,
+      "y": 38,
+      "text": "<table width=\"355\" cellspacing=\"0\" cellpadding=\"11\"><tr><td bgcolor=\"#142D48\" align=\"left\"><span style=\"font-size:12px;color:#77E0CD;font-weight:bold;\">FIELD LAB   /   06     WAREHOUSE LACP</span><br><span style=\"font-size:22px;color:#FFFFFF;font-weight:bold;\">Keep the line moving</span></td></tr><tr><td bgcolor=\"#F0F5FA\" align=\"left\"><span style=\"font-size:14px;color:#162F49;\">A forklift crew is waiting for dispatch. A<br>single cable fault must not strand the<br>packing station.</span></td></tr><tr><td bgcolor=\"#E4EFFB\" align=\"left\"><span style=\"font-size:12px;color:#135A97;font-weight:bold;\">TRY IT</span><br><span style=\"font-size:14px;color:#162F49;\">Shut SW1 G0/1. From PC1 open 10.6.10.10.<br>Restore G0/1 and verify both members.</span></td></tr></table>"
+    },
+    {
+      "x": 1516,
+      "y": 38,
+      "text": "<table width=\"354\" cellspacing=\"2\" cellpadding=\"8\"><tr><td bgcolor=\"#142D48\" colspan=\"3\" align=\"left\"><span style=\"font-size:14px;color:#FFFFFF;font-weight:bold;\">PORT-CHANNEL 1   /   LACP</span></td></tr><tr><td bgcolor=\"#F0F5FA\" align=\"center\"><span style=\"font-size:13px;color:#142D48;font-weight:bold;\">Healthy</span></td><td bgcolor=\"#DEF5EC\" align=\"center\"><span style=\"font-size:13px;color:#026C67;font-weight:bold;\">G0/1 + G0/2</span></td><td bgcolor=\"#F0F5FA\" align=\"center\"><span style=\"font-size:13px;color:#142D48;font-weight:bold;\">SU</span></td></tr><tr><td bgcolor=\"#F0F5FA\" align=\"center\"><span style=\"font-size:13px;color:#142D48;font-weight:bold;\">One down</span></td><td bgcolor=\"#FFF1D5\" align=\"center\"><span style=\"font-size:13px;color:#8C5007;font-weight:bold;\">G0/2 only</span></td><td bgcolor=\"#F0F5FA\" align=\"center\"><span style=\"font-size:13px;color:#142D48;font-weight:bold;\">SU</span></td></tr><tr><td bgcolor=\"#F0F5FA\" align=\"center\"><span style=\"font-size:13px;color:#142D48;font-weight:bold;\">Restored</span></td><td bgcolor=\"#DEF5EC\" align=\"center\"><span style=\"font-size:13px;color:#026C67;font-weight:bold;\">Both bundled</span></td><td bgcolor=\"#F0F5FA\" align=\"center\"><span style=\"font-size:13px;color:#142D48;font-weight:bold;\">SU</span></td></tr><tr><td bgcolor=\"#F0F5FA\" colspan=\"3\" align=\"left\"><span style=\"font-size:13px;color:#405B73;\">SU = layer 2, in use. P = bundled.<br>Read both switches, not just SW1.</span></td></tr></table>"
+    },
+    {
+      "x": 620,
+      "y": 50,
+      "text": "<table width=\"260\" cellspacing=\"0\" cellpadding=\"7\"><tr><td bgcolor=\"#F0F5FA\" align=\"left\"><span style=\"font-size:14px;color:#142D48;font-weight:bold;\">R1   /   LAN gateway</span><br><span style=\"font-size:13px;color:#162F49;\">10.6.10.1/24   ·   SW1 F0/24</span></td></tr></table>"
+    },
+    {
+      "x": 760,
+      "y": 221,
+      "text": "<table width=\"344\" cellspacing=\"0\" cellpadding=\"6\"><tr><td bgcolor=\"#EFEAFF\" align=\"center\"><span style=\"font-size:13px;color:#564794;font-weight:bold;\">Po1   /   LACP active on both switches</span></td></tr></table>"
+    },
+    {
+      "x": 778,
+      "y": 323,
+      "text": "<table width=\"309\" cellspacing=\"0\" cellpadding=\"6\"><tr><td bgcolor=\"#FFF1D5\" align=\"center\"><span style=\"font-size:13px;color:#8C5007;font-weight:bold;\">TEST   /   Lose G0/1, keep G0/2</span></td></tr></table>"
+    },
+    {
+      "x": 268,
+      "y": 314,
+      "text": "<table width=\"213\" cellspacing=\"0\" cellpadding=\"6\"><tr><td bgcolor=\"#DEF5EC\" align=\"center\"><span style=\"font-size:13px;color:#026C67;font-weight:bold;\">SW1   /   Dispatch side</span></td></tr></table>"
+    },
+    {
+      "x": 1375,
+      "y": 314,
+      "text": "<table width=\"229\" cellspacing=\"0\" cellpadding=\"6\"><tr><td bgcolor=\"#E4EFFB\" align=\"center\"><span style=\"font-size:13px;color:#135A97;font-weight:bold;\">SW2   /   Packing side</span></td></tr></table>"
+    },
+    {
+      "x": 421,
+      "y": 615,
+      "text": "<table width=\"261\" cellspacing=\"0\" cellpadding=\"6\"><tr><td bgcolor=\"#026C67\" align=\"center\"><span style=\"font-size:14px;color:#FFFFFF;font-weight:bold;\">Dispatch   /   HTTP</span></td></tr><tr><td bgcolor=\"#DEF5EC\" align=\"center\"><span style=\"font-size:13px;color:#162F49;\">10.6.10.10/24   ·   SW1 F0/1</span></td></tr></table>"
+    },
+    {
+      "x": 1181,
+      "y": 615,
+      "text": "<table width=\"261\" cellspacing=\"0\" cellpadding=\"6\"><tr><td bgcolor=\"#135A97\" align=\"center\"><span style=\"font-size:14px;color:#FFFFFF;font-weight:bold;\">Packing station   /   Client</span></td></tr><tr><td bgcolor=\"#E4EFFB\" align=\"center\"><span style=\"font-size:13px;color:#162F49;\">10.6.10.11/24   ·   SW2 F0/1</span></td></tr></table>"
+    }
+  ]
+}
